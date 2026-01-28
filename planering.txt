@@ -1,0 +1,16 @@
+1. log
+2. Skapa globalt spelobjekt
+3. Kicka igång spelet -> initGame()
+    4. Fylla globalt objekt -> initGlobalObject()
+    5. Samla in spelardata -> setPlayerDetails()
+    6. Slumpa startspelare -> generateStartingPlayer()
+    7. Skapa spelplan -> generateGameField()
+        8. Skapa kortlek -> createDeck()
+            9. Blanda kortlek -> shuffleDeck()
+    10. Lyssna efter klick på spelplan -> anropa executeMove()
+        - visa / dölja kort
+        - jämföra kort
+        - Uppdatera spelstatus och poäng
+        11. Byt spelare vid miss -> changePlayer()
+        12. Finns kort kvar? -> checkForWinner()
+        13. Visa vinnare -> handleGameOver()

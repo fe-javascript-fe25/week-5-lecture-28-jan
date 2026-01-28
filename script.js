@@ -130,12 +130,31 @@ function executeMove(event) {
                 if(card.dataset.id === oData.flippedCard.dataset.id) {
                     card.dataset.cardInPlay = false;
                     oData.flippedCard.dataset.cardInPlay = false;
+
+                    if(oData.currentPlayer === 1) {
+                        oData.playerOneScore++;
+                        oData.flippedCard.style.border = `3px solid ${oData.playerOneColor}`;
+                        card.style.border = `3px solid ${oData.playerOneColor}`;
+                    } else {
+                        oData.playerTwoScore++;
+                        oData.flippedCard.style.border = `3px solid ${oData.playerTwoColor}`;
+                        card.style.border = `3px solid ${oData.playerTwoColor}`;
+                    }
+
+                    // oData.remainingCards = oData.remainingCards - 2; // Ful kod med fungerar
+                    oData.remainingCards -= 2; // Snygg kod
+
                 } else {
                     setTimeout(() => {
                         card.classList.toggle('d-none');
                         oData.flippedCard.classList.toggle('d-none');
                         changePlayer();
                     }, 1500);
+                }
+
+                const winner = checkForWinner();
+                if(winner !== 0) {
+                    gameOver(winner);
                 }
             }
         }
@@ -152,4 +171,33 @@ function changePlayer() {
         setPlayerMessage(oData.playerOneNickname);
 
     }
+}
+
+function checkForWinner() {
+    if(oData.remainingCards === 0) {
+        if(oData.playerOneScore > oData.playerTwoScore) {
+            return 1;
+        } else if(oData.playerOneScore < oData.playerTwoScore) {
+            return 2; 
+        } else {
+            return 3;
+        }
+    } else {
+        return 0;
+    }
+}
+
+function gameOver(winner) {
+    document.querySelector('#form').classList.remove('d-none');
+    document.querySelector('#gameTable').removeEventListener('click', executeMove);
+
+    let winnerName = '';
+    if(winner === 1) {
+        winnerName === oData.playerOneNickname;
+    } else if(winner === 2) {
+        winnerName === oData.playerTwoNickname;
+    } else {
+        winnerName = 'Ingen';
+    }
+    document.querySelector('#msg').textContent = `${winnerName} vann!`;
 }
